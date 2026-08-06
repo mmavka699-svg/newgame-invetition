@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Wedding Invitation - {{ groom_name }} & {{ bride_name }}{% endblock %}
+
+{% block content %}
+<div class="wedding-container">
+
+    <!-- تشغيل الموسيقى -->
+<audio id="bg-music" loop>
+    <source src="{% static 'music/wedding_song.mp3' %}" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+<button id="music-toggle" class="music-btn">🔊</button>
+    <!-- ====== HERO SECTION ====== -->
+    <section class="wedding-hero">
+        <div class="wedding-hero-overlay"></div>
+        <div class="wedding-hero-content">
+            <div class="wedding-hero-badge">#SaveTheDate</div>
+            <h1 class="wedding-couple-names">
+                {{ groom_name }} <span class="wedding-ampersand">&amp;</span> {{ bride_name }}
+            </h1>
+            <p class="wedding-invite-text">Invite you to celebrate our wedding</p>
+            <div class="wedding-hero-date">
+                <i class="fas fa-calendar-alt"></i> {{ event_date|date:"l, F d, Y" }}
+                <span class="wedding-hero-separator">|</span>
+                <i class="fas fa-clock"></i> {{ event_time }}
+            </div>
+            <div class="wedding-scroll-indicator">
+                <span>👇</span>
+                <p>Scroll for details</p>
+            </div>
+        </div>
+    </section>
+
+<!-- ====== COUPLE SECTION ====== -->
+    <section class="wedding-couple">
+        <h2>Our Story</h2>
+        <div class="wedding-single-couple">
+            <div class="wedding-person-photo">
+                <img src="{% static 'images/couple.jpeg' %}" alt="{{ groom_name }} & {{ bride_name }}">
+            </div>
+            <h2 align="center">{{ groom_name }} <span class="wedding-ampersand" >&amp;</span> {{ bride_name }}</h2>
+            <p align="center">​Hand in hand into a new chapter, to have and to hold from this day forward.</p>
+        </div>
+    </section>
+
+    <!-- ====== VENUE SECTION ====== -->
+    <section class="wedding-venue">
+        <h2>Venue &amp; Time</h2>
+        <div class="wedding-venue-card">
+            <div class="wedding-venue-image" style="max-height: 380px; overflow: hidden;">
+                 <img src="{% static 'images/venue.jpeg' %}" alt="Wedding Venue" style="width: 100%; height: 380px; object-fit: cover;">
+            </div>
+            <div class="wedding-venue-details">
+                <h3>{{ venue_name }}</h3>
+                <p class="wedding-venue-address">
+                    <i class="fas fa-map-marker-alt"></i> {{ venue_address }}
+                </p>
+                <div class="wedding-venue-datetime">
+                    <p><i class="fas fa-calendar-day"></i> {{ event_date|date:"l, F d, Y" }}</p>
+                    <p><i class="fas fa-clock"></i> {{ event_time }}</p>
+                </div>
+                <div class="wedding-venue-dresscode">
+                    <i class="fas fa-tshirt"></i> Dress Code: {{ dress_code }}
+                </div>
+                <div class="wedding-venue-map">
+                    <a href="https://www.google.com/maps/place/%D9%82%D8%B1%D9%8A%D9%87+%D9%85%D9%8A%D9%84%D9%81%D9%8A%D8%AA%D8%A7%E2%80%AD/data=!4m2!3m1!1s0x0:0x9b1f7f8620608055?sa=X&ved=1t:2428&ictx=111" target="_blank" class="wedding-venue-map-btn">
+                        <i class="fas fa-map"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- ====== COUNTDOWN SECTION ====== -->
+    <section class="wedding-countdown">
+        <h2>⏳ Counting Down</h2>
+        <div class="wedding-countdown-grid" id="countdown-timer">
+            <div class="wedding-countdown-item">
+                <span class="wedding-countdown-number" id="countdown-days">00</span>
+                <span class="wedding-countdown-label">Days</span>
+            </div>
+            <div class="wedding-countdown-item">
+                <span class="wedding-countdown-number" id="countdown-hours">00</span>
+                <span class="wedding-countdown-label">Hours</span>
+            </div>
+            <div class="wedding-countdown-item">
+                <span class="wedding-countdown-number" id="countdown-minutes">00</span>
+                <span class="wedding-countdown-label">Minutes</span>
+            </div>
+            <div class="wedding-countdown-item">
+                <span class="wedding-countdown-number" id="countdown-seconds">00</span>
+                <span class="wedding-countdown-label">Seconds</span>
+            </div>
+        </div>
+    </section>
+    <!-- ====== RSVP SECTION ====== -->
+    <section class="wedding-rsvp">
+        <h2>💌 RSVP</h2>
+        <p class="wedding-rsvp-subtitle">Please confirm your attendance</p>
+        
+        <div class="wedding-rsvp-grid">
+            <!-- RSVP Form -->
+            <div class="wedding-rsvp-form-container">
+                <form method="POST" action="{% url 'wedding_app:invitation' %}" class="wedding-rsvp-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="rsvp_submit" value="1">
+                    <div class="wedding-form-group">
+                        <input type="text" name="guest_name" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="wedding-form-group">
+                        <input type="email" name="guest_email" placeholder="Email Address">
+                    </div>
+                    <div class="wedding-form-group">
+                        <input type="tel" name="guest_phone" placeholder="Phone Number">
+                    </div>
+                    <div class="wedding-form-group wedding-checkbox-group">
+                        <label>
+                            <input type="checkbox" name="is_attending">
+                            <span>I will be attending 🎉</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" name="plus_one">
+                            <span>I will bring a guest</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="wedding-submit-btn">Confirm Attendance</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Guest Count -->
+        <div class="wedding-guest-count">
+            <i class="fas fa-users"></i>
+            <span>{{ guest_count }}</span> guests confirmed
+        </div>
+    </section>
+
+    <!-- ====== MESSAGES SECTION ====== -->
+    <section class="wedding-messages">
+        <h2>💬 Messages from Guests</h2>
+        <div class="wedding-messages-grid">
+            {% for msg in messages_list|slice:":12" %}
+                <div class="wedding-message-card">
+                    <div class="wedding-message-avatar">
+                        {{ msg.name|slice:":1"|upper }}
+                    </div>
+                    <div class="wedding-message-content">
+                        <h4>{{ msg.name }}</h4>
+                        <p>{{ msg.message|truncatewords:25 }}</p>
+                        <small>{{ msg.created_at|date:"d M Y" }}</small>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="wedding-no-messages">No messages yet. Be the first to send your wishes! 💫</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- ====== MESSAGE FORM ====== -->
+    <section class="wedding-message-form-section">
+        <h2>✉️ Leave a Message</h2>
+        <p>Send your best wishes to the couple</p>
+        <form method="POST" action="{% url 'wedding_app:invitation' %}" class="wedding-message-form">
+            {% csrf_token %}
+            <input type="hidden" name="message_submit" value="1">
+            <div class="wedding-form-group">
+                <input type="text" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="wedding-form-group">
+                <textarea name="message" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="wedding-submit-btn">
+                <i class="fas fa-heart"></i> Send Message
+            </button>
+        </form>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <div class="wedding-footer">
+        <p>❤️ With love from {{ groom_name }} &amp; {{ bride_name }} ❤️</p>
+        <p>&copy; small gift to my fav flowery</p>
+    </div>
+
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // ===== 1. COUNTDOWN TIMER =====
+        function updateCountdown() {
+            const weddingDate = new Date('2026-08-16T20:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            
+            const timerElement = document.getElementById('countdown-timer');
+            if (!timerElement) return;
+
+            if (diff < 0) {
+                timerElement.innerHTML = '<div class="wedding-countdown-item"><span class="wedding-countdown-number">🎉</span><span class="wedding-countdown-label">It\'s Today!</span></div>';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            const daysEl = document.getElementById('countdown-days');
+            const hoursEl = document.getElementById('countdown-hours');
+            const minutesEl = document.getElementById('countdown-minutes');
+            const secondsEl = document.getElementById('countdown-seconds');
+
+            if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ===== 2. BACKGROUND MUSIC =====
+        const audio = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+
+        if (!audio) {
+            console.error("Audio element not found!");
+            return;
+        }
+        if (!musicBtn) {
+            console.error("Music button not found!");
+            return;
+        }
+
+        musicBtn.addEventListener('click', function() {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    musicBtn.textContent = '🔇';
+                }).catch(error => {
+                    console.error("Playback failed:", error);
+                });
+            } else {
+                audio.pause();
+                musicBtn.textContent = '🔊';
+            }
+        });
+    });
+</script>
+{% endblock %}

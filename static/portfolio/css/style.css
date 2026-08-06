@@ -1,0 +1,787 @@
+
+.wedding-container *,
+.wedding-container *::before,
+.wedding-container *::after {
+    box-sizing: border-box;
+}
+
+.wedding-container {
+    --rose-deep: #8a1230;
+    --rose: #ad1f43;
+    --rose-soft: #d94f6e;
+    --rose-tint: #fdf2f4;
+    --rose-line: #f0cfd6;
+    --ink: #3d2029;
+    --ink-soft: #7a5560;
+}
+
+.wedding-container {
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    overflow-x: hidden;
+    background: #ffffff;
+    min-height: 100vh;
+    color: var(--ink);
+    box-shadow: 0 0 60px rgba(138, 18, 48, 0.10);
+}
+
+.music-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 50;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #ad1f43, #8a1230);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(138, 18, 48, 0.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 14px 30px rgba(138, 18, 48, 0.45);
+}
+
+.wedding-hero {
+    position: relative;
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background:
+        radial-gradient(ellipse at 50% 8%, #ffffff 0%, #fff9fa 45%, #fdeef1 100%);
+    overflow: hidden;
+}
+
+.wedding-hero::before,
+.wedding-hero::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><path d='M18 186 C60 156 88 126 108 84' stroke='%234e7c4a' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M60 148 C42 140 30 120 33 100 C54 104 70 122 70 144 Z' fill='%235c8f55'/><path d='M92 112 C96 94 112 80 132 80 C129 100 114 116 95 118 Z' fill='%23477a44'/><g transform='translate(128,60)'><circle r='36' fill='%23c22a51'/><path d='M0 -30 A30 30 0 1 1 -21 21 A22 22 0 1 0 0 -14 A16 16 0 0 0 -11 15' fill='none' stroke='%238a1230' stroke-width='6' stroke-linecap='round'/><circle r='7' fill='%238a1230'/></g><g transform='translate(70,98)'><circle r='25' fill='%23ad1f43'/><path d='M0 -20 A20 20 0 1 1 -14 14 A13 13 0 1 0 0 -8' fill='none' stroke='%236e0e24' stroke-width='4.5' stroke-linecap='round'/></g><g transform='translate(160,116)'><circle r='19' fill='%23d94f6e'/><path d='M0 -15 A15 15 0 1 1 -11 11 A9 9 0 1 0 0 -6' fill='none' stroke='%23a01d3d' stroke-width='3.6' stroke-linecap='round'/></g></svg>");
+    pointer-events: none;
+    opacity: .95;
+}
+
+.wedding-hero::before {
+    top: -10px;
+    inset-inline-start: -10px;
+    transform: scaleX(-1);
+}
+
+.wedding-hero::after {
+    bottom: -10px;
+    inset-inline-end: -10px;
+    transform: rotate(180deg) scaleX(-1);
+}
+
+.wedding-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.55) 45%, transparent 75%);
+    pointer-events: none;
+}
+
+.wedding-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 46px 30px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--rose-line);
+    border-radius: 26px;
+    box-shadow: 0 24px 60px rgba(138, 18, 48, 0.12);
+    backdrop-filter: blur(4px);
+}
+
+.wedding-hero-badge {
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: var(--rose-tint);
+    border: 1px solid var(--rose-line);
+    color: var(--rose);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.wedding-couple-names {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: clamp(2.1rem, 6vw, 3.8rem);
+    line-height: 1.25;
+    color: var(--rose-deep);
+    margin: 0 0 14px;
+    word-break: break-word;
+}
+
+.wedding-ampersand {
+    display: inline-block;
+    margin: 0 10px;
+    color: var(--rose-soft);
+    font-style: italic;
+}
+
+.wedding-hero-separator {
+    display: inline-block;
+    margin: 0 10px;
+    color: var(--rose-soft);
+    font-size: 0.9em;
+    opacity: .75;
+}
+
+@keyframes weddingHeartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+.wedding-invite-text {
+    margin: 18px auto 0;
+    max-width: 560px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+}
+
+.wedding-scroll-indicator {
+    margin-top: 26px;
+    color: var(--rose);
+    font-size: 1.3rem;
+    animation: weddingFloat 2.2s ease-in-out infinite;
+}
+
+.wedding-scroll-indicator p {
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    letter-spacing: 1px;
+}
+
+.wedding-scroll-indicator span {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+}
+
+@keyframes weddingFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+.wedding-couple,
+.wedding-venue,
+.wedding-countdown,
+.wedding-rsvp,
+.wedding-messages,
+.wedding-message-form-section {
+    padding: 74px 26px;
+    position: relative;
+}
+
+.wedding-couple,
+.wedding-countdown,
+.wedding-message-form-section {
+    background: #ffffff;
+}
+
+.wedding-venue,
+.wedding-rsvp,
+.wedding-messages {
+    background: var(--rose-tint);
+}
+
+.wedding-couple h2,
+.wedding-venue h2,
+.wedding-countdown h2,
+.wedding-rsvp h2,
+.wedding-messages h2,
+.wedding-message-form-section h2 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    text-align: center;
+    color: var(--rose-deep);
+    margin: 0 0 12px;
+    position: relative;
+    padding-bottom: 16px;
+}
+
+.wedding-couple h2::after,
+.wedding-venue h2::after,
+.wedding-countdown h2::after,
+.wedding-rsvp h2::after,
+.wedding-messages h2::after,
+.wedding-message-form-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+}
+
+.wedding-couple-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 30px;
+    max-width: 940px;
+    margin: 40px auto 0;
+}
+
+.wedding-person {
+    text-align: center;
+    min-width: 0;
+    padding: 30px 22px;
+    background: #fff;
+    border: 1px solid var(--rose-line);
+    border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(138, 18, 48, 0.07);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.wedding-person:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 42px rgba(138, 18, 48, 0.14);
+}
+
+.wedding-person-photo {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #fff;
+    outline: 2px solid var(--rose-line);
+    box-shadow: 0 12px 26px rgba(138, 18, 48, 0.15);
+    background: var(--rose-tint);
+}
+
+.wedding-person-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.wedding-person h3 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: 1.5rem;
+    color: var(--rose-deep);
+    margin: 0 0 6px;
+}
+
+.wedding-person p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: 0;
+    line-height: 1.8;
+}
+
+.wedding-person-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wedding-person-divider span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    box-shadow: 0 12px 26px rgba(138, 18, 48, 0.28);
+}
+
+/* ── مكان الفرح ── */
+.wedding-venue-card {
+    display: grid;
+    grid-template-columns: 45% 55%; /* تقسيم المساحة بنسبة متناسقة */
+    max-width: 850px; /* تقليل عرض الكارت لشكله الأشيك */
+    margin: 40px auto 0;
+    background: #fff;
+    border: 1px solid var(--rose-line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(138, 18, 48, 0.10);
+    align-items: center; /* محاذاة النص والصورة في المنتصف رأسيًا */
+}
+
+.wedding-venue-image {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    max-height: 380px; /* تحديد أقصى ارتفاع للصورة عشان ما تفرش طولياً */
+    overflow: hidden;
+}
+
+.wedding-venue-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center; /* ضبط تركيز الصورة في المنتصف */
+    display: block;
+}
+
+.wedding-venue-details {
+    padding: 35px 30px;
+    min-width: 0;
+}
+
+.wedding-venue-details h3 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: 1.6rem;
+    color: var(--rose-deep);
+    margin: 0 0 16px;
+}
+
+.wedding-venue-address,
+.wedding-venue-datetime p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    margin: 0 0 10px;
+}
+
+.wedding-venue-address i,
+.wedding-venue-datetime i {
+    color: var(--rose);
+    margin-top: 4px;
+}
+
+.wedding-venue-datetime {
+    margin-top: 14px;
+}
+
+.wedding-venue-map {
+    margin-top: 4px;
+}
+
+.wedding-venue-dresscode {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--rose-tint);
+    border: 1px solid var(--rose-line);
+    color: var(--rose);
+    font-size: 0.88rem;
+}
+
+.wedding-venue-map-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    box-shadow: 0 12px 26px rgba(138, 18, 48, 0.25);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.wedding-venue-map-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(138, 18, 48, 0.35);
+}
+
+/* ── العد التنازلي ── */
+.wedding-countdown-grid {
+    display: grid;
+    justify-content: center;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 760px;
+    margin: 40px auto 0;
+}
+
+.wedding-countdown-grid:has(> :only-child) {
+    grid-template-columns: minmax(0, 280px);
+}
+
+.wedding-countdown-item {
+    text-align: center;
+    padding: 26px 12px;
+    background: #fff;
+    border: 1px solid var(--rose-line);
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(138, 18, 48, 0.07);
+    min-width: 0;
+}
+
+.wedding-countdown-number {
+    display: block;
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    color: var(--rose-deep);
+    line-height: 1.1;
+}
+
+.wedding-countdown-label {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    letter-spacing: .5px;
+}
+
+/* ── تأكيد الحضور ── */
+.wedding-rsvp-subtitle {
+    text-align: center;
+    color: var(--ink-soft);
+    margin: 0 auto 30px;
+    max-width: 560px;
+    line-height: 1.9;
+}
+
+.wedding-rsvp-form-container,
+.wedding-rsvp-form {
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 34px 30px;
+    background: #fff;
+    border: 1px solid var(--rose-line);
+    border-radius: 24px;
+    box-shadow: 0 18px 44px rgba(138, 18, 48, 0.09);
+}
+
+.wedding-rsvp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    justify-content: center;
+    gap: 22px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.wedding-rsvp-grid:has(> :only-child) {
+    grid-template-columns: minmax(0, 720px);
+}
+
+/* الفورم جوه الكونتينر: من غير كارت مزدوج */
+.wedding-rsvp-form-container .wedding-rsvp-form {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.wedding-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 16px;
+}
+
+.wedding-form-group label {
+    font-size: 0.9rem;
+    color: var(--ink);
+}
+
+.wedding-form-group input,
+.wedding-form-group select,
+.wedding-form-group textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--rose-line);
+    border-radius: 12px;
+    background: #fffdfd;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.wedding-form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.wedding-form-group input::placeholder,
+.wedding-form-group textarea::placeholder {
+    color: #bda3ab;
+}
+
+.wedding-form-group input:focus,
+.wedding-form-group select:focus,
+.wedding-form-group textarea:focus {
+    outline: none;
+    border-color: var(--rose-soft);
+    box-shadow: 0 0 0 3px rgba(217, 79, 110, 0.15);
+}
+
+.wedding-guest-count {
+    max-width: 720px;
+    margin: 22px auto 0;
+    justify-content: center;
+    padding: 18px 22px;
+    background: #fff;
+    border: 1px solid var(--rose-line);
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(138, 18, 48, 0.07);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+}
+
+.wedding-guest-count i {
+    color: var(--rose);
+}
+
+.wedding-guest-count span {
+    color: var(--rose-deep);
+    font-weight: 600;
+}
+
+.wedding-checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 18px;
+}
+
+.wedding-checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--rose);
+    cursor: pointer;
+}
+
+.wedding-checkbox-group label {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+
+.wedding-submit-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #fff;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(138, 18, 48, 0.28);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.wedding-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(138, 18, 48, 0.38);
+}
+
+/* ── رسائل المهنئين ── */
+.wedding-messages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 18px;
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+.wedding-message-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid var(--rose-line);
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(138, 18, 48, 0.06);
+    transition: transform .3s ease, box-shadow .3s ease;
+    min-width: 0;
+}
+
+.wedding-message-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(138, 18, 48, 0.12);
+}
+
+.wedding-message-avatar {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--rose-soft), var(--rose-deep));
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.wedding-message-content {
+    min-width: 0;
+}
+
+.wedding-message-content h4 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--rose-deep);
+}
+
+.wedding-message-content p {
+    margin: 0 0 8px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    word-break: break-word;
+}
+
+.wedding-message-content small {
+    color: #b0929b;
+    font-size: 0.78rem;
+}
+
+.wedding-no-messages {
+    text-align: center;
+    color: var(--ink-soft);
+    padding: 30px 0;
+}
+
+.wedding-message-form-section > p {
+    text-align: center;
+    color: var(--ink-soft);
+    margin: 0 auto 26px;
+    max-width: 560px;
+    line-height: 1.9;
+}
+
+.wedding-message-form {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 30px 26px;
+    background: #fff;
+    border: 1px solid var(--rose-line);
+    border-radius: 22px;
+    box-shadow: 0 16px 40px rgba(138, 18, 48, 0.08);
+}
+
+/* ── تذييل الزفاف ── */
+.wedding-footer {
+    padding: 46px 24px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--rose-deep), var(--rose));
+}
+
+.wedding-footer p {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.9rem;
+    margin: 4px 0;
+}
+
+.wedding-footer p:first-child {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .wedding-hero::before,
+    .wedding-hero::after {
+        width: 190px;
+        height: 190px;
+        opacity: .8;
+    }
+}
+
+@media (max-width: 768px) {
+    .wedding-couple-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wedding-venue-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wedding-rsvp-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wedding-venue-details {
+        padding: 30px 22px;
+    }
+
+    .wedding-countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wedding-person-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wedding-person-divider span {
+        margin: 0 auto;
+    }
+
+    .wedding-couple,
+    .wedding-venue,
+    .wedding-countdown,
+    .wedding-rsvp,
+    .wedding-messages,
+    .wedding-message-form-section {
+        padding: 52px 18px;
+    }
+
+    .wedding-hero-content {
+        padding: 34px 20px;
+    }
+
+    .wedding-hero::before,
+    .wedding-hero::after {
+        width: 150px;
+        height: 150px;
+        opacity: .7;
+    }
+}
+
+@media (max-width: 420px) {
+    .wedding-message-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .wedding-person-photo {
+        width: 260px;
+        height: 260px;
+    }
+}
+
+

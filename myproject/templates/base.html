@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{% block title %}My Projects{% endblock %}</title>
+    {% load static %}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- ───── ANIMATED BG CANVAS ───── -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ───── NAVBAR عام (من غير روابط البورتفوليو) ───── -->
+    <nav id="navbar">
+        <div class="logo">My Projects</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/">Home</a></li>
+            <li><a href="/wedding/">💒 Wedding</a></li>
+            <li><a href="/guess-game/">🎯 Guess Game</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- ───── MAIN CONTENT ───── -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- ───── FOOTER ───── -->
+    <footer>
+        <p>&copy; 2025 All Rights Reserved</p>
+    </footer>
+
+    <script src="{% static 'portfolio/js/script.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
